@@ -1,0 +1,2704 @@
+
+
+
+
+do
+local a={}
+
+local b={}
+
+local c={}
+
+local d
+
+local e={}
+
+local f=CFrame
+local g=f.identity
+local h=f.lookAt
+local i=f.new
+
+local j
+
+local k
+
+local l=Enum
+local m=l.CameraType.Custom
+local n=l.CoreGuiType.Health
+local o=l.HumanoidRigType
+local p=o.R6
+local q=l.HumanoidStateType.Dead
+local r=l.MouseBehavior.LockCenter
+local s=l.UserInputType
+local t=s.MouseButton1
+local u=s.Touch
+
+local v={}
+
+local w=game
+local x=w.Clone
+local y=w.Close
+local z=y.Connect
+local A=z(y,function()end).Disconnect
+local B=y.Wait
+local C=w.Destroy
+local D=w.FindFirstAncestorOfClass
+local E=w.FindFirstAncestorWhichIsA
+local F=w.FindFirstChild
+local G=w.FindFirstChildOfClass
+local H=G(w,"Players")
+local I=H.CreateHumanoidModelFromDescription local J=
+H.GetPlayers
+local K=H.LocalPlayer
+local L=K.CharacterAdded
+local M=K.ConnectDiedSignalBackend
+local N=K:GetMouse()
+local O=K.Kill
+local P=G(w,"RunService")
+local Q=P.PostSimulation
+local R=P.PreRender
+local S=P.PreSimulation
+local T=G(w,"StarterGui")
+local U=T.GetCoreGuiEnabled
+local V=T.SetCore
+local W=T.SetCoreGuiEnabled
+local X=G(w,"Workspace")
+local Y=X.FallenPartsDestroyHeight
+local Z=Y-0.7
+local _=w.FindFirstChildWhichIsA
+local aa=G(w,"UserInputService")
+local ab=aa.InputBegan
+local ac=aa.IsMouseButtonPressed
+local ad=w.GetChildren
+local ae=w.GetDescendants
+local af=w.GetPropertyChangedSignal
+local ag=af(X,"CurrentCamera")
+local ah=af(aa,"MouseBehavior")
+local ai=w.IsA
+local aj=w.IsDescendantOf
+
+local ak={}
+
+local al=Instance.new
+local am=al"Animation"
+local an=al"Animation"
+local ao=al"HumanoidDescription"
+local ap=I(H,ao,p)
+local aq=I(H,ao,o.R15)
+local ar=ao.SetAccessories
+local as=ap.BreakJoints
+local at=ap.Head local au=
+at.BreakJoints
+local av=at.GetJoints
+local aw=at.IsGrounded
+local ax=ap.Humanoid
+local ay=ax.ApplyDescription
+local az=ax.ChangeState local aA=
+ax.EquipTool
+local aB=ax.GetAppliedDescription
+local aC=ax.GetPlayingAnimationTracks
+local aD=ax.LoadAnimation
+local aE=ax.Move
+local aF=ax.UnequipTools
+local aG=ap.ScaleTo
+
+local aH=false
+local aI
+local aJ=false
+local aK=false
+local aL=false
+
+local aM
+
+local aN=math
+local aO=aN.random
+local aP=aN.sin
+
+local aQ=0/0
+
+local aR=next
+
+local aS
+local aT
+local aU
+local aV
+local aW
+local aX
+local aY
+local aZ
+local a_
+local a0
+local a1
+local a2
+local a3
+local a4
+local a5
+local a6
+local a7
+local a8
+local a9
+local ba
+local bb
+
+local bc=os.clock
+
+local bd
+
+local be={}
+
+local bf=false
+
+local bg=replicatesignal
+
+local bh
+local bi
+local bj
+
+local bk=sethiddenproperty
+local bl=setscriptable
+
+local bm=string.find
+
+local bn=table
+local bo=bn.clear
+local bp=bn.find
+local bq=bn.insert
+local br=bn.remove
+
+local bs={}
+
+local bt=task
+local bu=bt.defer
+local bv=bt.spawn
+local bw=bt.wait
+
+local bx
+
+local by={}
+
+local bz=Vector3
+local bA=bz.new
+local bB=bA(16384,16384,16384)
+local bC=bA(0,27,0)
+local bD=bA(0,-30,0)
+local bE=bz.one
+local bF=bA(1,0,1)
+local bG=bz.zero
+local bH=bG
+
+am.AnimationId="rbxassetid://507767968"
+an.AnimationId="rbxassetid://180436148"
+
+ax=nil
+
+C(ao)
+ao=nil
+
+local bI=function(bI,bJ,bK)
+for bL,bM in aR,ad(bI)do
+if ai(bM,bJ)and bM.Name==bK then
+return bM
+end
+end
+end
+
+local bJ=function(bJ)
+for bK,bL in ad(j)do
+if ai(bL,"Accoutrement")then
+local bM=bI(bL,"BasePart","Handle")
+
+if bM then
+local bN
+local bO
+
+if ai(bM,"MeshPart")then
+bN=bM.MeshId
+bO=bM.TextureID
+else
+local bP=G(bM,"SpecialMesh")
+
+if bP then
+bN=bP.MeshId
+bO=bP.TextureId
+end
+end
+
+if bN then
+if bm(bN,bJ.MeshId)and bm(bO,bJ.TextureId)then
+return bM
+end
+end
+end
+end
+end
+end
+
+local bK=function(bK,bL,bM)
+bK[bL]=bM
+end
+
+local bL=function(bL)
+if ai(bL,"Accoutrement")and a_ then
+if not pcall(bK,bL,"BackendAccoutrementState",0)then
+if bk then
+bk(bL,"BackendAccoutrementState",0)
+elseif bl then
+bl(bL,"BackendAccoutrementState",true)
+bL.BackendAccoutrementState=0
+end
+end
+elseif ai(bL,"Attachment")then
+local bM=c[bL.Name]
+
+if bM then
+local bN=bL.Parent
+
+if ai(bN,"BasePart")then
+local bO
+local bP
+
+if ai(bN,"MeshPart")then
+bO=bN.MeshId
+bP=bN.TextureID
+else
+local bQ=G(bN,"SpecialMesh")
+
+if bQ then
+bO=bQ.MeshId
+bP=bQ.TextureId
+end
+end
+
+if bO then
+for bQ,bR in aR,a do
+if bR.MeshId==bO and bR.TextureId==bP then
+local bS=bR.Handle
+
+bq(b,{
+LastPosition=bS.Position,
+Offset=g,
+Part0=bN,
+Part1=bS
+})
+
+return
+end
+end
+
+for bQ,bR in aR,aS do
+if bm(bO,bR.MeshId)and bm(bP,bR.TextureId)then
+local bS
+local bT=bR.Name
+local bU=bR.Names
+
+if bT then
+bS=bI(bh,"BasePart",bT)
+else
+for bV,bW in aR,bU do
+local bX=bI(bh,"BasePart",bW)
+
+if not(bU[bV+1]and e[bX])then
+bS=bX
+break
+end
+end
+end
+
+if bS then
+local bV=e[bS]
+
+if not(bV and bV.MeshId==bO and bV.TextureId==bP)then
+bq(b,{
+Offset=bR.Offset,
+Part0=bN,
+Part1=bS
+})
+
+e[bS]={MeshId=bO,TextureId=bP}
+
+return
+end
+end
+end
+end
+
+local bQ=E(bN,"Accoutrement")
+
+if bQ and ai(bQ,"Accoutrement")then
+local bR=x(bQ)
+
+local bS=bI(bR,"BasePart","Handle")
+bS.Transparency=a4
+
+for bT,bU in aR,ae(bS)do
+if ai(bU,"JointInstance")then
+C(bU)
+end
+end
+
+local bT=al"Weld"
+bT.C0=bL.CFrame
+bT.C1=bM.CFrame
+bT.Name="AccessoryWeld"
+bT.Part0=bS
+bT.Part1=bM.Parent
+bT.Parent=bS
+
+bR.Parent=bh
+
+bq(a,{
+Handle=bS,
+MeshId=bO,
+TextureId=bP
+})
+bq(b,{
+Offset=g,
+Part0=bN,
+Part1=bS
+})
+end
+end
+end
+end
+end
+end
+
+local bM=function()
+local bM=k.CFrame
+local bN=bj.CFrame.Position
+
+k.CameraSubject=bi
+B(R)
+k.CFrame=bM+bj.CFrame.Position-bN
+end
+
+local bN=function()
+if k.CameraSubject~=bi then
+bu(bM)
+end
+end
+
+local bO=function()
+if k.CameraType~=m then
+k.CameraType=m
+end
+end
+
+local bP=function()
+local bP=X.CurrentCamera
+
+if bP and a5 then
+k=X.CurrentCamera
+
+bv(bM)
+
+bN()
+bq(be,z(af(k,"CameraSubject"),bN))
+
+if a6 then
+bO()
+bq(be,z(af(k,"CameraType"),bO))
+end
+end
+end
+
+local bQ=function()
+K.Character=bh
+end
+
+local bR=function()
+K.SimulationRadius=a9
+end
+
+local bS=function(bS,bT)
+local bU=G(bS,bT)
+
+while not bU do
+B(bS.ChildAdded)
+bU=G(bS,bT)
+end
+
+return bU
+end
+
+local bT=function(bT,...)
+local bU=bI(bT,...)
+
+while not bU do
+B(bT.ChildAdded)
+bU=bI(bT,...)
+end
+
+return bU
+end
+
+local bU=function(bU,bV)
+if bU then
+local bW=bV.Highlight
+
+if ai(bU,"Humanoid")then
+bU=bU.Parent
+end
+if ai(bU,"Model")then
+bU=bI(bU,"BasePart","HumanoidRootPart")or _(j,"BasePart")
+end
+
+if not bp(bs,bU)and ai(bU,"BasePart")and not bU.Anchored and not aj(j,bU)and not aj(bh,bU)then
+local bX=D(bU,"Model")
+
+if bX and G(bX,"Humanoid")then
+bU=bI(bX,"BasePart","HumanoidRootPart")or _(j,"BasePart")or bU
+else
+bX=bU
+end
+
+if bW then
+local bY=type(bW)=="boolean"and bW and al"Highlight"or x(bW)
+bY.Adornee=bX
+bY.Parent=bX
+
+bV.HighlightObject=bY
+bq(ak,bY)
+end
+
+bs[bU]=bV
+
+if not aZ.HatFling and a2 and bg then
+bg(M)
+end
+end
+end
+end
+
+local bV=function(bV)
+if bV~=bh then
+bo(b)
+bo(e)
+
+j=bV
+
+if a5 then
+bv(bM)
+end
+
+if a7 then
+bu(bQ)
+end
+
+if a1 then
+j.Parent=bh
+end
+
+for bW,bX in aR,ae(j)do
+bv(bL,bX)
+end
+
+bq(be,z(j.DescendantAdded,bL))
+
+ax=bS(j,"Humanoid")
+local bW=bT(j,"BasePart","HumanoidRootPart")
+
+if aH then
+if aT and ax then
+local bX=aB(ax)
+ar(bX,{},true)
+bv(ay,bi,bX)
+end
+
+if bW then
+bj.CFrame=bW.CFrame
+
+if a8 then
+local bX=bW.CollisionGroup
+
+for bY,bZ in aR,ae(bh)do
+if ai(bZ,"BasePart")then
+bZ.CollisionGroup=bX
+end
+end
+end
+end
+
+aH=false
+end
+
+local bX=true
+
+if bW then
+for bY,bZ in aR,bs do
+if aj(bY,X)then
+local b_=bY.Position
+local b0=bZ.PredictionFling
+local b1=b_
+local b2=bc()+bZ.Timeout or 1
+
+if bW then
+while aj(bY,X)and bc()<b2 do
+local b3=bw()
+local b4=bY.Position
+
+if(b4-b_).Magnitude>100 then
+break
+end
+
+local b5=bG
+
+if b0 then
+b5=(b4-b1)/b3*0.13
+end
+
+bW.AssemblyAngularVelocity=bB
+bW.AssemblyLinearVelocity=bB
+
+bW.CFrame=bY.CFrame+b5
+b1=b4
+end
+end
+end
+
+local b_=bZ.HighlightObject
+
+if b_ then
+C(b_)
+end
+
+bs[bY]=nil
+end
+
+bW.AssemblyAngularVelocity=bG
+bW.AssemblyLinearVelocity=bG
+
+if a_ then
+bv(function()
+bT(j,"LocalScript","Animate").Enabled=false
+
+for bY,bZ in aR,aC(ax)do
+bZ:Stop()
+end
+
+aD(ax,ax.RigType==p and an or am):Play(0)
+
+pcall(bK,X,"FallenPartsDestroyHeight",aQ)
+
+local bY=bj.CFrame
+bY=i(bY.X,Z,bY.Z)
+
+while bX do
+bW.AssemblyAngularVelocity=bG
+bW.AssemblyLinearVelocity=bC
+bW.CFrame=bY
+
+bw()
+end
+end)
+elseif a0 then
+local bY=typeof(a0)=="Vector3"and a0 or bD
+local bZ=bj.CFrame+bY
+
+bv(function()
+while bX do
+bW.AssemblyAngularVelocity=bG
+bW.AssemblyLinearVelocity=bG
+bW.CFrame=bZ
+
+bw()
+end
+end)
+elseif ba then
+bW.CFrame=bj.CFrame+bA(aO(-ba,ba),0,aO(-ba,ba))
+end
+end
+
+local bY=aZ.ToolFling
+local bZ={}
+
+if bY then
+local b_=G(K,"Backpack")
+
+bo(by)
+
+if type(bY)=="string"then
+local b0=bI(b_,"Tool",bY)
+
+if b0 then
+b0.Parent=j
+bq(bZ,b0)
+end
+else
+for b0,b1 in ad(b_)do
+if ai(b1,"Tool")then
+b1.Parent=j
+bq(bZ,b1)
+end
+end
+end
+
+aF(ax)
+end
+
+if a2 and bg then
+bg(M)
+
+bw(H.RespawnTime+0.1)
+
+bf=false
+bg(O)
+else
+bw(aU)
+end
+
+as(j)
+
+if bg and bb then
+bg(ax.ServerBreakJoints)
+end
+
+az(ax,q)
+B(ax.Died)
+
+for b_,b0 in bZ do
+local b1=bI(b0,"BasePart","Handle")
+
+if b1 then
+b0.Parent=j
+else
+br(bZ,b_)
+end
+end
+
+by=bZ
+aF(ax)
+
+bX=false
+
+if a_ then
+pcall(bK,X,"FallenPartsDestroyHeight",Y)
+end
+end
+end
+
+local bW=function(bW)
+local bX=bW.UserInputType
+
+if bX==t or bX==u then
+local bY=N.Target
+
+local bZ=aZ.HatFling
+local b_=aZ.ToolFling
+
+if bZ and a_ then
+local b0=type(bZ)=="table"and bJ(bZ)
+
+if not b0 then
+for b1,b2 in ad(j)do
+if ai(b2,"Accoutrement")then
+local b3=bI(b2,"BasePart","Handle")
+
+if b3 then
+b0=b3
+break
+end
+end
+end
+end
+
+if b0 then
+v[b0]=true
+
+while ac(aa,t)do
+if b0.ReceiveAge==0 then
+b0.AssemblyAngularVelocity=bB
+b0.AssemblyLinearVelocity=bB
+b0.CFrame=N.Hit+bH
+end
+
+bw()
+end
+
+v[b0]=nil
+end
+elseif b_ then
+local b0=G(K,"Backpack")
+local b1
+
+if type(b_)=="string"then
+b1=F(b0,b_)or F(j,b_)
+end
+
+if not b1 then
+b1=G(b0,"Tool")or G(j,"Tool")
+end
+
+if b1 then
+local b2=bI(b1,"BasePart","Handle")or _(b1,"BasePart")
+
+if b2 then
+b1.Parent=j
+
+while ac(aa,t)do
+if b2.ReceiveAge==0 then
+b2.AssemblyAngularVelocity=bB
+b2.AssemblyLinearVelocity=bB
+b2.CFrame=N.Hit+bH
+end
+
+bw()
+end
+
+aF(ax)
+
+b2.AssemblyAngularVelocity=bG
+b2.AssemblyLinearVelocity=bG
+b2.CFrame=bj.CFrame
+end
+end
+else
+bU(bY,aZ)
+end
+end
+end
+
+local bX=function()
+bx=bc()local bX=
+bx-aM
+aM=bx
+
+if not a7 and aJ then
+local bY=bj.Position
+bj.CFrame=h(bY,bY+k.CFrame.LookVector*bF)
+end
+
+if a9 then
+pcall(bR)
+end
+
+bH=aP(bx*15)*0.0015*bE
+local bY=27+aP(bx)
+
+for bZ,b_ in aR,b do
+local b0=b_.Part0
+
+if not v[b0]then
+if b0.ReceiveAge==0 then
+if aj(b0,X)and not av(b0)[1]and not aw(b0)then
+local b1=b_.Part1
+
+b0.AssemblyAngularVelocity=bG
+
+local b2=b1.AssemblyLinearVelocity*bY
+b0.AssemblyLinearVelocity=bA(b2.X,bY,b2.Z)
+
+b0.CFrame=b1.CFrame*b_.Offset+bH
+end
+else
+local b1=b_.Frames or-1
+b1=b1+1
+b_.Frames=b1
+
+if b1>15 and a2 and a3 and bg then
+bf=false
+bg(M)
+end
+end
+end
+end
+
+if not a7 and ax then
+aE(bi,ax.MoveDirection)
+bi.Jump=ax.Jump
+end
+end
+
+local bY=function()
+local bY=bj.Position
+bj.CFrame=h(bY,bY+k.CFrame.LookVector*bF)
+
+for bZ,b_ in aR,b do
+local b0=b_.Part0
+
+if b0.ReceiveAge==0 and aj(b0,X)and not av(b0)[1]and not aw(b0)then
+b0.CFrame=b_.Part1.CFrame*b_.Offset
+end
+end
+end
+
+local bZ=function()
+aJ=aa.MouseBehavior==r
+
+if aJ then
+bd=z(R,bY)
+bq(be,bd)
+elseif bd then
+A(bd)
+br(be,bp(be,bd))
+end
+end
+
+local b_=function()
+if aW and j then
+for b_,b0 in aR,ae(j)do
+if ai(b0,"BasePart")then
+b0.CanCollide=false
+end
+end
+end
+
+if aY then
+for b_,b0 in aR,ad(bh)do
+if ai(b0,"BasePart")then
+b0.CanCollide=false
+end
+end
+end
+end
+
+local b0=function()
+repeat
+aK=pcall(V,T,"ResetButtonCallback",d)
+bw()
+until aK
+end
+
+Start=function(b1)
+if not aL then
+aH=true
+aL=true
+
+b1=b1 or{}
+aS=b1.Accessories or{}
+aT=b1.ApplyDescription
+aU=b1.BreakJointsDelay or 0
+aV=b1.ClickFling
+aW=b1.DisableCharacterCollisions
+aX=b1.DisableHealthBar
+aY=b1.DisableRigCollisions
+aZ=b1.DefaultFlingOptions or{}
+a_=b1.HatDrop
+a0=b1.HideCharacter
+a1=b1.ParentCharacter
+a2=b1.PermanentDeath
+a3=b1.Refit
+local b2=b1.RigSize
+a4=b1.RigTransparency or 1
+a5=b1.SetCameraSubject
+a6=b1.SetCameraType
+a7=b1.SetCharacter
+a8=b1.SetCollisionGroup
+a9=b1.SimulationRadius
+ba=b1.TeleportRadius
+bb=b1.UseServerBreakJoints
+
+if aX then
+aI=U(T,n)
+W(T,n,false)
+end
+
+d=al"BindableEvent"
+bq(be,z(d.Event,Stop))
+
+bh=b1.R15 and x(aq)or x(ap)
+bh.Name=K.Name
+bi=bh.Humanoid
+bj=bh.HumanoidRootPart
+bh.Parent=X
+
+for b3,b4 in aR,ae(bh)do
+if ai(b4,"Attachment")then
+c[b4.Name]=b4
+elseif ai(b4,"BasePart")or ai(b4,"Decal")then
+b4.Transparency=a4
+end
+end
+
+if b2 then
+aG(bh,b2)
+
+bi.JumpPower=50
+bi.WalkSpeed=16
+end
+
+bP()
+bq(be,z(ag,bP))
+
+if aV then
+bq(be,z(ab,bW))
+end
+
+local b3=K.Character
+
+if b3 then
+bV(b3)
+end
+
+bq(be,z(L,bV))
+
+aM=bc()
+bq(be,z(Q,bX))
+
+if not a7 then
+bZ()
+bq(be,z(ah,bZ))
+end
+
+if aW or aY then
+b_()
+bq(be,z(S,b_))
+end
+
+aK=pcall(V,T,"ResetButtonCallback",d)
+
+if not aK then
+bv(b0)
+end
+
+return{
+BindableEvent=d,
+Fling=bU,
+Rig=bh
+}
+end
+end
+
+Stop=function()
+if aL then
+aH=false
+aL=false
+
+for b1,b2 in ak do
+C(b2)
+end
+
+bo(ak)
+
+for b1,b2 in aR,be do
+A(b2)
+end
+
+bo(be)
+
+C(d)
+
+if j.Parent==bh then
+j.Parent=X
+end
+
+if ax then
+az(ax,q)
+end
+
+C(bh)
+
+if a2 and bg then
+bg(M)
+end
+
+if aX and not U(T,n)then
+W(T,n,aI)
+end
+
+if aK then
+pcall(V,T,"ResetButtonCallback",true)
+else
+aK=pcall(V,T,"ResetButtonCallback",true)
+end
+end
+end
+end
+
+Empyrean=Start{
+Accessories={
+
+
+{MeshId="137702817952968",Names={"Left Arm","Right Arm","Left Leg","Right Leg"},Offset=CFrame.Angles(0,0,1.57),TextureId="135650240593878"},
+{MeshId="137702817952968",Names={"Left Arm","Right Arm","Left Leg","Right Leg"},Offset=CFrame.Angles(0,0,1.57),TextureId="135650240593878"},
+
+{MeshId="137702817952968",Names={"Left Leg","Right Leg","Left Arm","Right Arm"},Offset=CFrame.Angles(0,0,1.57),TextureId="73798034827573"},
+{MeshId="137702817952968",Names={"Right Leg","Left Leg","Right Arm","Left Arm"},Offset=CFrame.Angles(0,0,1.57),TextureId="73798034827573"},
+
+{MeshId="12344207333",Names={"Left Arm","Right Arm"},Offset=CFrame.Angles(-2.094,0,0),TextureId="12344207341"},
+{MeshId="12344206657",Names={"Right Arm","Left Arm"},Offset=CFrame.Angles(-2.094,0,0),TextureId="12344206675"},
+
+{MeshId="11449386931",Names={"Left Arm","Right Arm"},Offset=CFrame.Angles(-2.094,0,0),TextureId="11439439606"},
+{MeshId="11449388499",Names={"Right Arm","Left Arm"},Offset=CFrame.Angles(-2.094,0,0),TextureId="11439439606"},
+
+{MeshId="12652772399",Names={"Left Leg","Right Leg"},Offset=CFrame.identity,TextureId="12652775021"},
+
+{MeshId="11263221350",Names={"Left Leg","Right Leg","Left Arm","Right Arm"},Offset=CFrame.Angles(0,0,1.57),TextureId="11263219250"},
+{MeshId="11159370334",Names={"Right Leg","Left Leg","Right Arm","Left Arm"},Offset=CFrame.Angles(0,0,1.57),TextureId="11159284657"},
+{MeshId="11159370334",Names={"Right Leg","Left Leg","Right Arm","Left Arm"},Offset=CFrame.Angles(0,0,1.57),TextureId="11159285454"},
+
+{MeshId="105141400603933",Names={"Left Arm","Right Arm","Left Leg","Right Leg"},Offset=CFrame.Angles(0,0,1.57),TextureId="71060417496309"},
+{MeshId="99608462237958",Names={"Right Arm","Left Arm","Right Leg","Left Leg"},Offset=CFrame.Angles(0,0,1.57),TextureId="130809869695496"},
+
+{MeshId="90736849096372",Names={"Left Arm","Right Arm","Left Leg","Right Leg"},Offset=CFrame.Angles(0,0,1.57),TextureId="79186624401216"},
+{MeshId="139733645770094",Names={"Right Arm","Left Arm","Right Leg","Left Leg"},Offset=CFrame.Angles(0,0,1.57),TextureId="130809869695496"},
+
+{MeshId="125405780718494",Names={"Left Arm","Right Arm","Left Leg","Right Leg"},Offset=CFrame.Angles(0,0,1.57),TextureId="136752500636691"},
+{MeshId="125405780718494",Names={"Right Arm","Left Arm","Right Leg","Left Leg"},Offset=CFrame.Angles(0,0,1.57),TextureId="136752500636691"},
+
+{MeshId="125405780718494",Names={"Left Leg","Right Leg","Left Arm","Right Arm"},Offset=CFrame.Angles(0,0,1.57),TextureId="136752500636691"},
+{MeshId="125405780718494",Names={"Right Leg","Left Leg","Right Arm","Left Arm"},Offset=CFrame.Angles(0,0,1.57),TextureId="136752500636691"},
+
+{MeshId="14255522247",Names={"Left Arm","Right Arm","Left Leg","Right Leg"},Offset=CFrame.Angles(0,0,1.57),TextureId="14255543546"},
+{MeshId="14255522247",Names={"Right Arm","Left Arm","Right Leg","Left Leg"},Offset=CFrame.Angles(0,0,1.57),TextureId="14255543546"},
+
+{MeshId="17374767929",Names={"Left Arm","Right Arm","Left Leg","Right Leg"},Offset=CFrame.Angles(0,0,1.57),TextureId="17374768001"},
+{MeshId="17374767929",Names={"Right Arm","Left Arm","Right Leg","Left Leg"},Offset=CFrame.Angles(0,0,1.57),TextureId="17374768001"},
+
+{MeshId="14255522247",Names={"Left Arm","Right Arm","Left Leg","Right Leg"},Offset=CFrame.Angles(0,0,1.57),TextureId="14255544465"},
+{MeshId="14255522247",Names={"Right Arm","Left Arm","Right Leg","Left Leg"},Offset=CFrame.Angles(0,0,1.57),TextureId="14255544465"},
+
+{MeshId="18640914129",Names={"Left Arm","Right Arm","Left Leg","Right Leg"},Offset=CFrame.identity,TextureId="18640914168"},
+{MeshId="18640914129",Names={"Right Arm","Left Arm","Right Leg","Left Leg"},Offset=CFrame.identity,TextureId="18640914168"},
+
+{MeshId="18640901641",Names={"Left Leg","Right Leg","Left Arm","Right Arm"},Offset=CFrame.identity,TextureId="18640901676"},
+{MeshId="18640901641",Names={"Right Leg","Left Leg","Right Arm","Left Arm"},Offset=CFrame.identity,TextureId="18640901676"},
+
+{MeshId="17387586286",Names={"Left Leg","Right Leg","Left Arm","Right Arm"},Offset=CFrame.Angles(0,0,1.57),TextureId="17387586304"},
+{MeshId="17387586286",Names={"Right Leg","Left Leg","Right Arm","Left Arm"},Offset=CFrame.Angles(0,0,1.57),TextureId="17387586304"},
+
+{MeshId="3030546036",Names={"Left Arm","Left Leg","Right Arm","Right Leg"},Offset=CFrame.Angles(-1.57,0,0),TextureId=""},
+{MeshId="4324138105",Names={"Left Arm","Left Leg","Right Arm","Right Leg"},Offset=CFrame.Angles(-1.57,0,0),TextureId=""},
+
+{MeshId="18640899369",Name="Torso",Offset=CFrame.identity,TextureId="18640899481"},
+{MeshId="14241018198",Name="Torso",Offset=CFrame.identity,TextureId="14251599953"},
+{MeshId="110684113028749",Name="Torso",Offset=CFrame.identity,TextureId="70661572547971"},
+{MeshId="4819720316",Name="Torso",Offset=CFrame.Angles(0,0,-0.249),TextureId="4819722776"},
+{MeshId="126825022897778",Name="Torso",Offset=CFrame.identity,TextureId="125975972015302"},
+{MeshId="13058343355",Name="Head",Offset=CFrame.Angles(0,math.pi,0),TextureId="13058343394"},
+},
+ApplyDescription=true,
+BreakJointsDelay=0.255,
+ClickFling=true,
+DefaultFlingOptions={
+HatFling=true,
+Highlight=true,
+PredictionFling=true,
+Timeout=1,
+ToolFling=false,
+},
+DisableCharacterCollisions=true,
+DisableHealthBar=true,
+DisableRigCollisions=true,
+HatDrop=false,
+HideCharacter=Vector3.new(0,-30,0),
+ParentCharacter=true,
+PermanentDeath=true,
+Refit=true,
+RigSize=1,
+RigTransparency=1,
+R15=false,
+SetCameraSubject=true,
+SetCameraType=true,
+SetCharacter=false,
+SetCollisionGroup=true,
+SimulationRadius=2147483647,
+TeleportRadius=12,
+UseServerBreakJoints=true,
+}
+
+task.wait(.5)
+
+
+if isfolder and not isfolder'Dances'then
+makefolder'Dances'
+end
+local a=game:GetService'Players'.LocalPlayer.Character.Parent
+local aa=game.GetObjects
+local ab=game:GetService'InsertService'
+
+local ac,ad,ae=isfile,writefile,getcustomasset
+
+local function load(af,ag)
+local ah={}
+if not ac(af)then
+local ai=game:HttpGet(ag)
+ad(af,ai)
+local aj=ae(af)
+
+local ak=ab:LoadLocalAsset(aj)
+ah[1]=ak
+return ah
+else
+local ai=ae(af)
+
+local aj=ab:LoadLocalAsset(ai)
+ah[1]=aj
+return ah
+end
+end local
+
+af=pcall(function()
+return game:GetObjects'rbxassetid://107495486817639'
+end)
+if not af then
+aa=function(ag,ah)
+if ah=='rbxassetid://107495486817639'then
+return load(
+'full-DO-NOT-REMOVE-REQUIRED-FOR-KRYSTAL-DANCE-V3.rbxm',
+'https://github.com/AppleMaker35/host-huh/raw/refs/heads/main/full.rbxm'
+)
+elseif ah=='rbxassetid://117971041844492'then
+return load(
+'fallback-DO-NOT-REMOVE-REQUIRED-FOR-KRYSTAL-DANCE-3.rbxm',
+'https://github.com/AppleMaker35/host-huh/raw/refs/heads/main/fallback.rbxm'
+)
+elseif ah=='rbxassetid://87299663038091'then
+return load(
+'particles-DO-NOT-REMOVE-REQUIRED-FOR-KRYSTAL-DANCE-3.rbxm',
+'https://github.com/AppleMaker35/host-huh/raw/refs/heads/main/particle.rbxm'
+)
+end
+end
+end
+
+local ag=math.random(1,30)
+if ag==2 then
+ag=true
+end
+local ah=false
+local ai=aa(game,'rbxassetid://107495486817639')[1]:Clone()
+ai.Parent=game:GetService'Workspace'
+local aj=
+aa(game,'rbxassetid://117971041844492')[1]:FindFirstChildOfClass
+'KeyframeSequence'
+
+aj.Parent=ai
+
+
+
+local ak=newproxy(true)
+local function loadlocalasset(al)
+local am=tostring(al)
+local an=am:gsub('^rbxassetid://','')
+local ao,ap=pcall(function()
+return ai[an]
+end)
+if not ao or not ap then
+ap=aj
+end
+
+return ap:Clone()
+end
+getmetatable(ak).__namecall=function(al,an)
+return loadlocalasset(an)
+end
+
+local al=ak:LoadLocalAsset'rbxassetid://74204337812128'
+local an=ak:LoadLocalAsset'rbxassetid://73688515498572'
+local ao=ak:LoadLocalAsset'rbxassetid://73688515498572'
+local ap=Instance.new('Part',game:GetService'RunService')
+local aq=
+game:GetObjects'rbxassetid://87299663038091'[1].ParticleAttachment
+aq.Parent=ap
+local ar=true
+Instance.new'LocalScript'
+real=true
+local as=0
+pcall(function()
+local at=loadstring(
+game:HttpGet
+'https://raw.githubusercontent.com/somethingsimade/Utils/refs/heads/main/OxideApi'
+
+)()
+at.Notification('Krystal Dance V3 FE, made in 10 minutes as a refresher ',10)
+end)
+local at=false
+
+local av=false
+
+
+
+
+
+
+
+
+
+
+
+local aw=a:FindFirstChildOfClass'Humanoid'
+if a:FindFirstChild'Animate'then
+a.Animate.Enabled=false
+end
+for ax,ay in pairs(aw:GetPlayingAnimationTracks())do
+ay:Stop()
+end
+local ax=a.Head local ay=
+a.Torso
+local az=a.HumanoidRootPart
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+local aA=false
+local aB=false
+game:GetService'RunService'
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+local aC=getnamecallmethod
+if not aC then
+
+
+
+
+
+
+
+
+
+
+local aD,aE,aF,aG,aH,aI=
+OverlapParams.new,debug.info,pcall,xpcall,string.find,string.sub local
+
+aJ, aK=aG(function()
+aD():__namecall()
+end,function()
+return aE(2,'f')
+end)
+
+function aC()local
+aL, aM=aF(aK)
+local aN=aH(aM,' is not a valid',1,true)
+return aN and aI(aM,1,aN-1)or'AddToFilter'
+end
+end
+local aD=Instance.new('Sound',game:GetService'RunService')
+local aE=newproxy(true)
+getmetatable(aE).__index=function(aF,aG)
+return aD[aG]
+end
+getmetatable(aE).__newindex=function(aF,aG,aH)
+if aH=='SoundId'then
+aD:Stop()
+aD.TimePosition=0
+aD[aG]=aH
+aD.TimePosition=0
+return
+end
+aD[aG]=aH
+return
+end
+local aF=getrawmetatable(aD).__namecall
+getmetatable(aE).__namecall=function(aG,...)
+if aC()=='Play'then
+aD.TimePosition=0
+aD:Play()
+aD.TimePosition=0
+end
+return aF(aD,...)
+end
+
+aE.Looped=true
+aE.Name='danc'
+aE.Playing=true
+aE.Volume=0.75 local aG=
+game.Players.LocalPlayer
+game:GetService'RunService'
+
+
+
+
+local aH=Instance.new'Script'
+ArtificialHB=Instance.new('BindableEvent',aH)
+ArtificialHB.Name='Heartbeat'
+aH:WaitForChild'Heartbeat'
+frame=1.6666666666666665E-2
+tf=0
+allowframeloss=false
+tossremainder=false
+lastframe=tick()
+aH.Heartbeat:Fire()
+game:GetService'RunService'.Heartbeat:Connect(function(aI,aJ)
+tf=tf+aI
+if tf>=frame then
+if allowframeloss then
+aH.Heartbeat:Fire()
+lastframe=tick()
+else
+for aK=1,math.floor(tf/frame)do
+pcall(function()
+aH.Heartbeat:Fire()
+end)
+end
+lastframe=tick()
+end
+if tossremainder then
+tf=0
+else
+tf=tf-frame*math.floor(tf/frame)
+end
+end
+end)
+function swait(aI)
+if aI==0 or aI==nil then
+ArtificialHB.Event:Wait()
+else
+for aJ=0,aI do
+ArtificialHB.Event:Wait()
+end
+end
+end
+
+function fwait(aI)
+aI=(aI<0.000001)and 0.000001 or aI
+
+local aJ=game:GetService'RunService'.PreRender
+or game:GetService'RunService'.Heartbeat
+
+local aK=tick()
+while tick()-aK<aI do
+aJ:Wait()
+end
+end
+
+local aI=0
+local aJ
+local aK
+local aL
+local aM
+local aN
+local aO
+game:GetService'ReplicatedStorage'
+
+local function makeanimlibrary()
+local aP=game:GetService'RunService'
+
+local aQ=Enum.EasingStyle
+local aR=Enum.EasingDirection
+local aS=21
+local aT=25
+
+local function EasingStyleFix(aU)
+local aV=string.sub(tostring(aU),aS+1)
+return(function()
+local aW,aX=pcall(function()
+return aQ[aV]
+end)
+if not aW then
+return Enum.EasingStyle.Linear
+else
+return aX
+end
+end)()
+end
+
+local function EasingDirectionFix(aU)
+local aV=
+string.sub(tostring(aU),aT+1)
+return aR[aV]or Enum.EasingDirection.In
+end
+
+local function ConvertToTable(aU)
+assert(
+aU
+and typeof(aU)=='Instance'
+and aU:IsA'KeyframeSequence',
+'ConvertToTable requires a KeyframeSequence instance'
+)
+local aV=aU:GetKeyframes()
+local aW={}
+for aX,aY in ipairs(aV)do
+local aZ={Time=aY.Time,Data={}}
+for a_,a0 in ipairs(aY:GetDescendants())do
+if a0:IsA'Pose'and a0.Weight>0 then
+aZ.Data[a0.Name]={
+CFrame=a0.CFrame,
+EasingStyle=EasingStyleFix(a0.EasingStyle),
+EasingDirection=EasingDirectionFix(
+a0.EasingDirection
+),
+Weight=a0.Weight,
+}
+end
+end
+aW[aX]=aZ
+end
+table.sort(aW,function(aX,aY)
+return aX.Time<aY.Time
+end)
+return aW,aU.Loop
+end
+
+local function AutoGetMotor6D(aU,aV)
+assert(
+aU and typeof(aU)=='Instance'and aU:IsA'Model',
+'AutoGetMotor6D requires a Model instance'
+)
+local aW=false
+if aV=='Bone'then
+aW=true
+else
+for aX,aY in ipairs(aU:GetDescendants())do
+if aY:IsA'Bone'then
+aW=true
+break
+end
+end
+end
+local aX={}
+if aW then
+for aY,aZ in ipairs(aU:GetDescendants())do
+if aZ:IsA'Bone'then
+aX[aZ.Name]=aZ
+end
+end
+else
+for aY,aZ in ipairs(aU:GetDescendants())do
+if aZ:IsA'BasePart'then
+for a_,a0 in ipairs(aZ:GetJoints())do
+if a0:IsA'Motor6D'and a0.Part1==aZ then
+aX[aZ.Name]=a0
+break
+end
+end
+end
+end
+end
+return aX
+end
+
+local aU=CFrame.new()
+local aV=aP.PreSimulation
+
+local aW={}
+aW.__index=aW
+
+function aW.new(aX,aY,aZ,a_)
+local a0=setmetatable({},aW)
+a0.Looped=false
+a0.TimePosition=0
+a0.IsPlaying=false
+a0.Speed=1
+a0.Settings=aZ or{}
+
+if typeof(aX)=='Instance'and aX:IsA'Model'then
+a0.Motor6D=AutoGetMotor6D(aX,a_)
+else
+a0.Motor6D=aX
+end
+
+assert(aY,'Animation keyframe sequence required')
+if typeof(aY)=='Instance'then
+local a1,a2=ConvertToTable(aY)
+a0.Animation=a1
+a0.Looped=a2
+elseif type(aY)=='table'then
+a0.Animation=aY
+else
+error'Invalid keyframe sequence format'
+end
+
+a0.Length=a0.Animation[#a0.Animation].Time
+return a0
+end
+
+local function getSurrounding(aX,aY)
+local aZ,a_=aX[1],aX[#aX]
+for a0=1,#aX-1 do
+if aX[a0].Time<=aY and aX[a0+1].Time>=aY then
+aZ,a_=aX[a0],aX[a0+1]
+break
+end
+end
+return aZ,a_
+end
+
+function aW.Play(aX)
+if aX.IsPlaying then
+return
+end
+aX.IsPlaying=true
+if aX.TimePosition>=aX.Length then
+aX.TimePosition=0
+end
+
+aX._conn=aV:Connect(function(aY)
+if not aX.IsPlaying then
+return
+end
+local aZ=aY*(aX.Speed or 1)
+
+local a_=aX.TimePosition+aZ
+
+if a_>aX.Length then
+if aX.Looped then
+a_=a_-aX.Length
+else
+a_=aX.Length
+aX:Stop()
+return
+end
+end
+aX.TimePosition=a_
+
+local a0,a1=getSurrounding(aX.Animation,a_)
+local a2=a1.Time-a0.Time
+local a3=a2>0 and(a_-a0.Time)/a2 or 0
+for a4,a5 in pairs(a0.Data)do
+local a6=a1.Data[a4]or a5
+local a7=game:GetService'TweenService':GetValue(
+a3,
+a6.EasingStyle,
+a6.EasingDirection
+)
+local a8,a9=a5.CFrame,a6.CFrame
+local b=a8:Lerp(a9,a7)
+local ba=aX.Motor6D[a4]
+if ba then
+ba.Transform=b
+end
+end
+end)
+end
+
+function aW.Stop(aX)
+aX.IsPlaying=false
+if aX._conn then
+aX._conn:Disconnect()
+aX._conn=nil
+end
+for aY,aZ in pairs(aX.Motor6D)do
+aZ.Transform=aU
+end
+end
+
+aW.AutoGetMotor6D=AutoGetMotor6D
+aW.KeyFrameSequanceToTable=ConvertToTable
+return aW
+end
+
+local aP=makeanimlibrary()
+
+local aQ
+local aR
+
+local aS=aP.AutoGetMotor6D(a,'Motor6D')
+local function playanim(aT,aU,aV,aW)
+aU=aU or 1
+
+local aX
+if aW then
+aX=aW
+else
+aX=ak:LoadLocalAsset(aT)
+end
+
+if aQ then
+aQ:Stop()
+end
+aR=aV
+
+aP.KeyFrameSequanceToTable(aX)
+
+aQ=aP.new(aS,aX,nil,nil,'Motor6D')
+aQ.Speed=aU
+aQ.Looped=true
+aQ:Play()
+end
+
+local aT=getexecutorname and getexecutorname()
+or identifyexecutor and identifyexecutor()
+or'CurrentAngle Executor'
+
+local function choose()
+local aU=math.random(1,3)
+if aU==1 then
+return'rbxassetid://35930009'
+elseif aU==2 then
+return'rbxassetid://1846368080'
+elseif aU==3 then
+return'rbxassetid://17422147220'
+end
+end
+
+local aU=function(aU)
+if aT~='CaetSploit'then
+idwithoutthatbit=string.gsub(aU,'Dances/','')
+if ac and not ac(aU)then
+ad(
+aU,
+game:HttpGet(
+'https://github.com/AppleMaker35/music/raw/refs/heads/main/'
+..idwithoutthatbit
+)
+)
+end
+repeat
+task.wait()
+until function()
+if not ac then
+return true
+end
+end
+else
+warn'________ _____ ____ _________ __ ___ ______'
+end
+local aV=Instance.new'Sound'
+aV.Parent=game:GetService'RunService'
+aV.SoundId=ae and ae(aU)or choose()
+task.spawn(function()
+task.wait(1)
+aV:Destroy()
+end)
+return aV.SoundId
+end
+local function stopanim()
+if aI>0 then
+aI=aI-1
+end
+at=true
+at=true
+at=true
+at=true
+aE.PlaybackSpeed=1
+if ar==true then
+if ag~=true then
+aE.SoundId=aU'Dances/myuu.mp3'
+
+
+end
+aE.Volume=0.75
+else
+aE:Stop()
+end
+aq.Parent=ap
+pcall(function()
+aJ:Cancel()
+aL:Cancel()
+aM:Cancel()
+aK:Cancel()
+aN:Cancel()
+aO:Cancel()
+end)
+if av==true then
+aE.TimePosition=as
+av=false
+aB=true
+a.Humanoid:Move(Vector3.new(0,0,-1),true)
+aA=false
+wait(0.065)
+if
+aA==true
+and aB==false
+and a.Humanoid.MoveDirection~=Vector3.new(0,0,0)
+and av==false
+and at==true
+then
+task.spawn(function()
+playanim(74204337812128,1,false)
+end)
+end
+end
+end
+local aV=1
+
+local aW
+local aX=game:GetService'UserInputService'
+aW=aX.InputBegan:Connect(function(aY,aZ)
+if a.Humanoid.Sit==true then
+return
+end
+if aZ then
+return
+end
+local a_=
+string.lower(string.gsub(tostring(aY.KeyCode),'Enum.KeyCode.',''))
+if aV==1 then
+if a_=='q'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/rat.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(117971041844492)
+else
+stopanim()
+end
+elseif a_=='e'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/boogie.mp3'
+aE.PlaybackSpeed=2
+as=aE.TimePosition
+aE:Play()
+playanim(122471664395501)
+else
+stopanim()
+aE.PlaybackSpeed=1
+end
+elseif a_=='r'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/valen.mp3'
+aE.PlaybackSpeed=1
+as=aE.TimePosition
+aE:Play()
+playanim(100632740547268)
+else
+stopanim()
+aE.PlaybackSpeed=1
+end
+elseif a_=='t'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/order.mp3'
+aE.PlaybackSpeed=2
+as=aE.TimePosition
+aE:Play()
+playanim(129902601971178)
+else
+stopanim()
+aE.PlaybackSpeed=1
+end
+elseif a_=='y'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/sturdy.mp3'
+aE.PlaybackSpeed=1
+as=aE.TimePosition
+aE:Play()
+playanim(132552289751540)
+else
+stopanim()
+aE.PlaybackSpeed=1
+end
+elseif a_=='u'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/caramell.mp3'
+aE.PlaybackSpeed=1
+as=aE.TimePosition
+aE:Play()
+playanim(114964447248296)
+else
+stopanim()
+aE.PlaybackSpeed=1
+end
+elseif a_=='f'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/billy.mp3'
+a.Humanoid.WalkSpeed=4*a:GetScale()
+as=aE.TimePosition
+aE:Play()
+playanim(18945296583)
+else
+stopanim()
+end
+elseif a_=='g'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/gangnamm.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(133530633475679)
+else
+stopanim()
+end
+elseif a_=='p'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/pogo.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(8829798048,1.5)
+else
+stopanim()
+end
+elseif a_=='j'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/dancingin.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(136139381223407)
+else
+stopanim()
+end
+elseif a_=='k'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/dr.wav'
+a.Humanoid.WalkSpeed=4*a:GetScale()
+as=aE.TimePosition
+aE:Play()
+playanim(110403709064010,1)
+else
+a.Humanoid.WalkSpeed=14*a:GetScale()
+stopanim()
+end
+elseif a_=='l'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/griddy.mp3'
+a.Humanoid.WalkSpeed=4*a:GetScale()
+as=aE.TimePosition
+aE:Play()
+playanim(114928062507098)
+else
+a.Humanoid.WalkSpeed=14*a:GetScale()
+stopanim()
+end
+elseif a_=='z'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/lux.ogg'
+as=aE.TimePosition
+aE:Play()
+playanim(94534967284996)
+else
+stopanim()
+end
+elseif a_=='x'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/kazot.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(86634257330162,1)
+else
+stopanim()
+end
+elseif a_=='h'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId='rbxassetid://1846368080'
+as=aE.TimePosition
+aE:Play()
+playanim(76647570617571,0.75)
+else
+stopanim()
+end
+elseif a_=='v'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/bimbam.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(115910850138449,1.25)
+else
+stopanim()
+end
+elseif a_=='c'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/Moongazer.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(80947480089411)
+else
+stopanim()
+end
+elseif a_=='n'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/Down.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(111249002064299)
+else
+stopanim()
+end
+elseif a_=='comma'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/Mystery.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(106920825643057)
+else
+stopanim()
+end
+elseif a_=='leftbracket'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/true_heart.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(131776726113292)
+else
+stopanim()
+end
+elseif a_=='quote'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/Rewind.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(140376973204352)
+else
+stopanim()
+end
+end
+end
+if aV==2 then
+if a_=='q'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/XO.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(89807443968447)
+else
+stopanim()
+end
+elseif a_=='e'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/drip.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(105662609338555)
+else
+stopanim()
+end
+elseif a_=='r'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/freeflow.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(75378609077044)
+else
+stopanim()
+end
+elseif a_=='t'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/whateverlike.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(99152023738830)
+else
+stopanim()
+end
+elseif a_=='y'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/balls.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(124616782933406)
+else
+stopanim()
+end
+elseif a_=='h'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/faster.ogg'
+as=aE.TimePosition
+aE:Play()
+playanim(10609437925)
+else
+stopanim()
+end
+elseif a_=='g'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/tryna.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(106801620167778,1.25)
+else
+stopanim()
+end
+elseif a_==[[f]]then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/chronoshift.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(100136191465523)
+else
+stopanim()
+end
+elseif a_=='j'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/dancingwit.mp3'
+aE.PlaybackSpeed=1
+as=aE.TimePosition
+aE:Play()
+aq.Parent=a.Torso
+playanim(114660931657915,0.75)
+else
+stopanim()
+aE.PlaybackSpeed=1
+end
+elseif a_=='k'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/frightfunk.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(82437456855605)
+else
+stopanim()
+end
+elseif a_=='u'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/bloodpop.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(82472212108809)
+else
+stopanim()
+end
+
+
+
+
+
+
+
+
+
+elseif a_=='z'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/leftright.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(107261816578577)
+else
+stopanim()
+end
+elseif a_=='x'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/heavylove.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(101332118847458)
+else
+stopanim()
+end
+elseif a_=='c'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/million.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(109123683211464)
+else
+stopanim()
+end
+elseif a_=='v'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/chaseme.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(124173723813941)
+else
+stopanim()
+end
+end
+elseif aV==3 then
+if a_=='q'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/crisscross.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(109275255555630)
+else
+stopanim()
+end
+elseif a_=='e'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/brain.mp3'
+a.Humanoid.WalkSpeed=4*a:GetScale()
+as=aE.TimePosition
+aE:Play()
+playanim(93547721311170)
+else
+stopanim()
+end
+elseif a_=='r'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/duck.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(77920672554221,1,true,nil,false)
+else
+stopanim()
+end
+elseif a_=='t'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/espresso.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(87342159331194)
+else
+stopanim()
+end
+elseif a_=='y'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/rakuten.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(121967347012647)
+else
+stopanim()
+end
+elseif a_=='u'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/daynnite.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(116431235454771)
+else
+stopanim()
+end
+elseif a_=='f'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/tort.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(99811468921857)
+else
+stopanim()
+end
+elseif a_=='g'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/lemon.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(138510336377177,0.8)
+else
+stopanim()
+end
+elseif a_=='h'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/boom.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(92629504992703)
+else
+stopanim()
+end
+elseif a_=='j'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/doodle.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(137217645571244,2)
+else
+stopanim()
+end
+elseif a_=='k'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/hypno.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(90469668054306)
+else
+stopanim()
+end
+elseif a_=='z'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/assum.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(129275138998868)
+else
+stopanim()
+end
+elseif a_=='x'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/rotten.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(89457637802764,2)
+else
+stopanim()
+end
+elseif a_=='c'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/decadent.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(109167288749488,0.35,true,nil,false)
+else
+stopanim()
+end
+elseif a_=='v'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/misc.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(135122971004487,2)
+else
+stopanim()
+end
+elseif a_=='n'then
+if av==false then
+stopanim()
+av=true
+task.wait(0.005)
+aE.SoundId=aU'Dances/jung.mp3'
+as=aE.TimePosition
+aE:Play()
+playanim(135648012207180)
+else
+stopanim()
+end
+end
+end
+if a_=='equals'then
+ar=not ar
+if av==false then
+if ar==true then
+aE:Play()
+aE.Volume=0.75
+game:GetService'StarterGui':SetCore('SendNotification',{
+Title='Krystal Dance V3',
+Duration=5,
+Text='Background music enabled',
+})
+else
+aE:Stop()
+game:GetService'StarterGui':SetCore('SendNotification',{
+Title='Krystal Dance V3',
+Duration=5,
+Text='Background music disabled',
+})
+end
+end
+end
+if a_=='leftcontrol'then
+ah=not ah
+end
+if a_=='m'then
+if aV==2 then
+aV=3
+game:GetService'StarterGui':SetCore('SendNotification',{
+Title='Krystal Dance V3',
+Duration=5,
+Text='You are on page 3',
+})
+elseif aV==1 then
+aV=2
+game:GetService'StarterGui':SetCore('SendNotification',{
+Title='Krystal Dance V3',
+Duration=5,
+Text='You are on page 2',
+})
+elseif aV==3 then
+aV=1
+game:GetService'StarterGui':SetCore('SendNotification',{
+Title='Krystal Dance V3',
+Duration=5,
+Text='You are on page 1',
+})
+end
+end
+end)
+a.Humanoid:GetPropertyChangedSignal'MoveDirection':Connect(function()
+if a.Humanoid.Sit==false then
+if
+a.Humanoid.MoveDirection==Vector3.new(0,0,0)
+and av==false
+and aB==false
+then
+aA=false
+aB=true
+stopanim()
+fwait(2E-3)
+if
+aB==true
+and aA==false
+and a.Humanoid.MoveDirection==Vector3.new(0,0,0)
+and av==false
+and at==true
+then
+playanim(0,1,false,al)
+end
+elseif
+a.Humanoid.MoveDirection~=Vector3.new(0,0,0)
+and av==false
+and aA==false
+then
+a.Humanoid.WalkSpeed=14*a:GetScale()
+aA=true
+aB=false
+stopanim()
+fwait(2E-3)
+if ah==false then
+a.Humanoid.WalkSpeed=14*a:GetScale()
+if
+aA==true
+and aB==false
+and a.Humanoid.MoveDirection~=Vector3.new(0,0,0)
+and av==false
+and at==true
+then
+playanim(130213485744288,1,false,an)
+end
+else
+a.Humanoid.WalkSpeed=24*a:GetScale()
+if
+aA==true
+and aB==false
+and a.Humanoid.MoveDirection~=Vector3.new(0,0,0)
+and av==false
+and at==true
+then
+playanim(130213485744288,2.2,false,ao)
+end
+end
+end
+end
+end)
+a.Humanoid:GetPropertyChangedSignal'Sit':Connect(function()
+print'sit'
+if a.Humanoid.Sit==true then
+stopanim()
+
+math.randomseed(os.clock())
+if math.random(1,2)==1 then
+playanim(133312100962627,1,false)
+else
+playanim(122775909441631,1,false)
+end
+else
+stopanim()
+task.wait(0.05)
+stopanim()
+a.Humanoid:Move(Vector3.new(0,0,-1),true)
+a.Humanoid:Move(Vector3.new(0,0,-1),true)
+a.Humanoid:Move(Vector3.new(0,0,-1),true)
+end
+end)
+
+local aY=game:GetService'RunService'
+
+local aZ=game:GetService'Players'.LocalPlayer
+local a_=aZ:GetMouse()local a0=
+workspace.CurrentCamera
+local a1=a
+
+local a2=a1:WaitForChild'Humanoid'
+local a3=(a2.RigType==Enum.HumanoidRigType.R6)
+
+local a4=a1:WaitForChild'Head'
+local a5=if a3
+then a1:WaitForChild'Torso'
+else a1:WaitForChild'UpperTorso'
+
+local a6=if a3
+then a5:WaitForChild'Neck'
+else a4:WaitForChild'Neck'
+local a7=if a3 then nil else a5:WaitForChild'Waist'
+
+local a8=a6.C0
+local a9=if a7 then a7.C0 else nil
+
+a6.MaxVelocity=0.3333333333333333
+
+local b={
+Enum.HumanoidStateType.Running,
+Enum.HumanoidStateType.Climbing,
+Enum.HumanoidStateType.Swimming,
+Enum.HumanoidStateType.Freefall,
+Enum.HumanoidStateType.Seated,
+}
+local ba=(table.find(b,a2:GetState())~=nil)
+
+local bb=table.find
+local bc=math.atan local bd=
+math.atan2
+
+a2.StateChanged:Connect(function(be,bf)
+ba=(bb(b,bf)~=nil)
+end)
+local be=a6.C0
+
+local bf=10
+local bg=a
+local bh=a.HumanoidRootPart
+introsound=Instance.new('Sound',bh)
+introsound.SoundId='rbxassetid://236146895'
+introsound.Volume=8
+introsound:Play()
+
+bigfedora=Instance.new('Part',bg)
+bigfedora.Size=Vector3.new(2,2,2)
+bigfedora.CFrame=bigfedora.CFrame:inverse()
+*bh.CFrame
+*CFrame.new(math.random(-60,60),-0.2,math.random(-60,60))
+*CFrame.Angles(0,math.rad(math.random(-180,180)),0)
+bigfedora.CanCollide=false
+bigfedora.Anchored=true
+bigfedora.Name='mbigf'
+mbigfedora=Instance.new('SpecialMesh',bigfedora)
+mbigfedora.MeshType='FileMesh'
+mbigfedora.Scale=Vector3.new(5,5,5)
+mbigfedora.MeshId,mbigfedora.TextureId=
+'http://www.roblox.com/asset/?id=1125478',
+'http://www.roblox.com/asset/?id=1125479'
+
+for bi=1,60 do
+bigfedora.CFrame=bigfedora.CFrame:lerp(
+CFrame.new(bh.Position)
+*CFrame.new(0,-0.1,0)
+*CFrame.Angles(math.rad(0),math.rad(0),math.rad(0)),
+0.09
+)
+task.wait(1.6666666666666665E-2)
+end
+wait(0.25)
+for bi=1,50 do
+bigfedora.CFrame=
+bigfedora.CFrame:lerp(CFrame.new(a.Head.Position),0.05)
+task.wait(1.6666666666666665E-2)
+end
+zmc=0
+for bi=1,29 do
+zmc=zmc+2
+mbigfedora.Scale=mbigfedora.Scale-Vector3.new(0.25,0.25,0.25)
+bigfedora.CFrame=bigfedora.CFrame
+*CFrame.Angles(math.rad(0),math.rad(zmc),0)
+task.wait(1.6666666666666665E-2)
+end
+bigfedora:Remove()
+local bi=0
+a.Humanoid.Died:Connect(function()
+aE.PlaybackSpeed=0
+aE.Parent=nil
+aE.Volume=0
+end)
+local bj=a.Humanoid
+local bk=CFrame.new
+
+
+repeat
+a.Humanoid:Move(Vector3.new(0,0,-1),true)
+task.wait(1.6666666666666665E-2)
+bi=bi+1
+until bi==3
+aY.RenderStepped:Connect(function(bl:number)
+local function Alpha(bm)
+return math.clamp(bm*bl*60,0,1)
+end
+bj.CameraOffset=bj.CameraOffset:Lerp(
+(az.CFrame*bk(0,1.5,0)):PointToObjectSpace(ax.Position),
+Alpha(0.15)
+)
+if ba and av==false then
+local bm=a4.Position
+if a6 then
+local bn=a_.Hit.Position
+local bo=(bm-bn).Unit
+local bp=bc(bo.Y)
+local bq=bo:Cross(a5.CFrame.LookVector).Y
+local br=bc(bq)
+
+local bs
+if a3 then
+bs=CFrame.Angles(bp,0,bq)
+else
+bs=CFrame.Angles(-bp*0.5,bq,-br*0.5)
+local bt=CFrame.Angles(-bp*0.5,bq*0.5,0)
+a7.C0=a7.C0:Lerp(
+a9*bt,
+bf*bl
+)
+end
+a6.C0=a6.C0:Lerp(
+a8*bs,
+bf*bl
+)
+end
+elseif av==true then
+a6.C0=be
+end
+if a.Humanoid.MoveDirection==Vector3.new(0,0,0)then
+aA=false
+aB=true
+else
+aA=true
+aB=false
+end
+end)
